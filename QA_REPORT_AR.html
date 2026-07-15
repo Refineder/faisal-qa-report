@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تقرير مراجعة موقع فيصل</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #fffdf9;
+      --ink: #1f1a14;
+      --muted: #6b635a;
+      --ok: #1f6b4a;
+      --ok-bg: #e6f4ee;
+      --warn: #9a6700;
+      --warn-bg: #fff5db;
+      --bad: #a11d2c;
+      --bad-bg: #fde8ea;
+      --line: #e6ddd2;
+      --accent: #2c4a3e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: var(--accent); }
+    h2 { font-size: 1.35rem; margin: 36px 0 14px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.6rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    .ok-box {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .shot img {
+      width: 100%;
+      display: block;
+      margin: 0;
+      border: 0;
+      background: #fff;
+      cursor: zoom-in;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .shot img:hover { opacity: .92; }
+    .shot figcaption { padding: 10px 12px; font-weight: 600; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 16, 12, .88);
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1100px, 96vw);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      cursor: default;
+      background: #fff;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: #1f1a14;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+    th { background: #f0ebe3; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
+    a { color: var(--accent); }
+    ul { margin: 8px 0 0; padding-right: 18px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>تقرير مراجعة موقع فيصل</h1>
+      <p class="lead">تقرير مبسّط لغير المتخصصين: هل الصفحات والأزرار والنماذج تعمل؟ وهل توجد مشاكل ظاهرة في الشكل؟</p>
+      <p class="muted">تاريخ التقرير: الأربعاء، ١٥ يوليو ٢٠٢٦ · البيئة المحلية: 127.0.0.1:8010</p>
+      <div class="status-pill ok">الموقع يعمل بشكل ممتاز</div>
+      <div class="stats">
+        <div class="stat"><strong>60</strong><span>اختبار واجهة ناجح</span></div>
+        <div class="stat"><strong>5</strong><span>تنبيه للمراجعة</span></div>
+        <div class="stat"><strong>0</strong><span>مشكلة واجهة مؤكدة</span></div>
+        <div class="stat"><strong>23</strong><span>فحص صفحات HTTP ناجح</span></div>
+        <div class="stat"><strong>25</strong><span>صفحة داشبورد فُتحت</span></div>
+        <div class="stat"><strong>9</strong><span>اختبار برمجي ناجح</span></div>
+      </div>
+    </header>
+
+    <h2>الخلاصة بكلمات بسيطة</h2>
+    <div class="card">
+      <p>
+        تم فحص صفحات الموقع ولوحة التحكم. الصفحات الرئيسية تفتح، روابط القائمة تعمل، إضافة المنتج للسلة تعمل، ونماذج التواصل والتسجيل ظاهرة.
+        تم أيضاً تنظيف ملاحظات محتوى ظهرت أثناء المراجعة (الاسم، التصنيفات، العملة، اسم الاستوديو، ووسم Medium).
+      </p>
+      <ul>
+        <li>الموقع يظهر بالإنجليزي والعربي.</li>
+        <li>الزائر لا يدخل لوحة التحكم بدون تسجيل دخول (وهذا مطلوب).</li>
+        <li>صفحة إتمام الطلب تطلب تسجيل الدخول قبل الدفع.</li>
+        <li>أزرار Google / Facebook تظهر وتعمل بعد وضع المفاتيح المجانية في الإعدادات، وبدونها تُخفى حتى لا تبدو معطّلة.</li>
+      </ul>
+    </div>
+
+    <h2>مشاكل الواجهة</h2>
+    <div class="ok-box">لا توجد أعطال ظاهرة توقف تصفّح الموقع أو لوحة التحكم. الصفحات والأزرار الأساسية تعمل.</div>
+
+    <div class="card" style="border-color:#efd89a;background:#fffdf5;margin-top:16px;">
+      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
+      <h3 style="margin:8px 0;font-size:1.05rem;">عدم وجود ربط لبوابة دفع</h3>
+      <p style="margin:0;">
+        مسار الشراء يعمل حتى إتمام الطلب بعد تسجيل الدخول، لكن <strong>لا يوجد حالياً ربط ببوابة دفع إلكترونية</strong>
+        (مثل Stripe أو PayPal أو مدى). الطلبات تُسجَّل بدون تحصيل أونلاين — وهذا حسب التصميم الحالي، ويحتاج قرار قبل الإطلاق الرسمي للمتجر.
+      </p>
+    </div>
+
+    <h2>لقطات من حالة الموقع حالياً</h2>
+    <p class="muted">صور Overview لأهم الصفحات كما ظهرت أثناء المراجعة. اضغط على أي صورة لعرضها بحجم أكبر.</p>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="qa-report-images/01-home.png" alt="الرئيسية" loading="lazy" />
+        <figcaption>الرئيسية</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/09-ar-home.png" alt="الرئيسية عربي" loading="lazy" />
+        <figcaption>الرئيسية (عربي)</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/02-about.png" alt="من نحن" loading="lazy" />
+        <figcaption>من نحن</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/03-gallery.png" alt="المعرض" loading="lazy" />
+        <figcaption>المعرض</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/04-art-shop.png" alt="المتجر الفني" loading="lazy" />
+        <figcaption>المتجر الفني</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/10-product-details.png" alt="تفاصيل منتج" loading="lazy" />
+        <figcaption>تفاصيل عمل فني</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/07-cart.png" alt="السلة" loading="lazy" />
+        <figcaption>سلة المشتريات</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/05-journal.png" alt="المجلة" loading="lazy" />
+        <figcaption>المجلة</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/06-contact.png" alt="اتصل بنا" loading="lazy" />
+        <figcaption>اتصل بنا</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/08-login.png" alt="تسجيل الدخول" loading="lazy" />
+        <figcaption>تسجيل الدخول</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/15-dashboard-login.png" alt="دخول لوحة التحكم" loading="lazy" />
+        <figcaption>دخول لوحة التحكم</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="qa-report-images/16-dashboard-home.png" alt="لوحة التحكم" loading="lazy" />
+        <figcaption>لوحة التحكم</figcaption>
+      </figure>
+    </div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق">×</button>
+      <img src="" alt="" id="lightbox-img" />
+    </div>
+
+    <h2>ملخص أقسام الموقع</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>القسم</th>
+          <th>الحالة</th>
+          <th>ناجح</th>
+          <th>تنبيه</th>
+          <th>فشل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>الرئيسية</td><td class="ok">سليم</td><td>7 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>قائمة التنقل</td><td class="ok">سليم</td><td>16 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>رأس الصفحة</td><td class="ok">سليم</td><td>5 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المعرض</td><td class="ok">سليم</td><td>10 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المتجر الفني</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>سلة المشتريات</td><td class="ok">سليم</td><td>3 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>إتمام الطلب / الدفع</td><td class="warn">تنبيه</td><td>1 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>اتصل بنا</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>النشرة البريدية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>تسجيل الدخول / التسجيل</td><td class="ok">سليم</td><td>2 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المقالات</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الفنانين</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الخدمات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>من نحن</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>تذييل الموقع</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>اللغة العربية / الإنجليزية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ملخص لوحة التحكم</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>القسم</th>
+          <th>الحالة</th>
+          <th>ناجح</th>
+          <th>تنبيه</th>
+          <th>فشل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>دخول لوحة التحكم</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>صلاحيات الدخول</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الرئيسية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المنتجات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>إنشاء منتج</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الطلبات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المستخدمون</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الفنانين / الفريق</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>التصنيفات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>العلامات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المقالات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الإعدادات / العملة</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الصفحة الرئيسية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>صفحة التواصل</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>رسائل التواصل</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>التحليلات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الملف الشخصي</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>باقي صفحات القائمة الجانبية</td><td class="ok">سليم</td><td>8 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ماذا يعني هذا لصاحب المشروع؟</h2>
+    <div class="card">
+      <p><strong class="ok">سليم:</strong> الصفحة أو الزر يشتغل بشكل طبيعي، وما في شيء يمنع استخدامه.</p>
+      <p><strong class="warn">تنبيه:</strong> الموقع يشتغل، لكن فيه نقطة تحتاج قرار أو إعداد لاحقاً (مثل ربط الدفع الإلكتروني قبل فتح المتجر للزبائن).</p>
+      <p><strong class="bad">خطأ:</strong> وظيفة مهمة لا تعمل الآن ويجب إصلاحها قبل الإطلاق. (لا يوجد حالياً في هذا التقرير.)</p>
+    </div>
+
+    <footer>
+      تم إنشاء هذا التقرير من نتائج المراجعة. التقارير التفصيلية التقنية موجودة في مجلد docs
+      (QA_FULL_REVIEW_SHEET.csv و QA_UI_INTERACTIONS_SHEET.csv و QA_FULL_REVIEW.md).<br />
+      الصور في <code>docs/qa-report-images/</code> · افتح هذا الملف مباشرة في المتصفح.
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (!box || !img) return;
+
+      function openLightbox(src, alt) {
+        img.src = src;
+        img.alt = alt || '';
+        box.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        box.classList.remove('open');
+        img.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.gallery .shot img, .card img').forEach((thumb) => {
+        thumb.addEventListener('click', () => openLightbox(thumb.currentSrc || thumb.src, thumb.alt));
+      });
+
+      closeBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+      box.addEventListener('click', closeLightbox);
+      img.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && box.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
