@@ -161,13 +161,24 @@
       <p class="lead">تقرير مبسّط لغير المتخصصين: هل الصفحات والأزرار والنماذج تعمل؟ وهل توجد مشاكل ظاهرة في الشكل؟</p>
       <p class="muted">تاريخ التقرير: الأربعاء، ١٥ يوليو ٢٠٢٦ · البيئة المحلية: 127.0.0.1:8010</p>
       <div class="status-pill ok">الموقع يعمل بشكل ممتاز</div>
+      <div class="status-pill warn">5 ملاحظات تقنية قبل الإطلاق (مفصّلة بالأسفل)</div>
       <div class="stats">
         <div class="stat"><strong>60</strong><span>اختبار واجهة ناجح</span></div>
-        <div class="stat"><strong>5+</strong><span>ملاحظات تقنية قبل الإطلاق</span></div>
+        <div class="stat"><strong>5</strong><span>ملاحظات تقنية قبل الإطلاق</span></div>
         <div class="stat"><strong>0</strong><span>مشكلة واجهة مؤكدة</span></div>
         <div class="stat"><strong>23</strong><span>فحص صفحات HTTP ناجح</span></div>
         <div class="stat"><strong>25</strong><span>صفحة داشبورد فُتحت</span></div>
         <div class="stat"><strong>9</strong><span>اختبار برمجي ناجح</span></div>
+      </div>
+      <div class="card" style="margin-top:18px;margin-bottom:0;border-color:#efd89a;background:#fffdf5;">
+        <p style="margin:0 0 8px;font-weight:700;color:var(--warn);">تفصيل الـ 5 ملاحظات:</p>
+        <ol style="margin:0;padding-right:20px;">
+          <li><a href="#note-payment">عدم ربط بوابة دفع</a></li>
+          <li><a href="#note-forgot">رابط «نسيت كلمة المرور» غير مفعّل</a></li>
+          <li><a href="#note-social">تسجيل Google / Facebook يحتاج مفاتيح</a></li>
+          <li><a href="#note-crud">تجربة حفظ إضافة/تعديل في الداشبورد قبل الإطلاق</a></li>
+          <li><a href="#note-ops">مفتاح Refinder + تحديث README للمطوّر</a></li>
+        </ol>
       </div>
     </header>
 
@@ -191,7 +202,7 @@
     <h2>ملاحظات تقنية تحتاج قرار قبل الإطلاق</h2>
     <p class="muted">هذه ليست أعطالاً توقف التصفح، لكنها نقاط مهمة لصاحب المشروع قبل فتح المتجر أو الاعتماد الكامل على النظام.</p>
 
-    <div class="card" style="border-color:#efd89a;background:#fffdf5;margin-top:16px;">
+    <div class="card" id="note-payment" style="border-color:#efd89a;background:#fffdf5;margin-top:16px;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
       <h3 style="margin:8px 0;font-size:1.05rem;">1) عدم وجود ربط لبوابة دفع</h3>
       <p style="margin:0;">
@@ -200,7 +211,7 @@
       </p>
     </div>
 
-    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+    <div class="card" id="note-forgot" style="border-color:#efd89a;background:#fffdf5;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
       <h3 style="margin:8px 0;font-size:1.05rem;">2) رابط «نسيت كلمة المرور» غير مفعّل</h3>
       <p style="margin:0;">
@@ -209,7 +220,7 @@
       </p>
     </div>
 
-    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+    <div class="card" id="note-social" style="border-color:#efd89a;background:#fffdf5;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
       <h3 style="margin:8px 0;font-size:1.05rem;">3) تسجيل الدخول عبر Google / Facebook</h3>
       <p style="margin:0;">
@@ -218,7 +229,7 @@
       </p>
     </div>
 
-    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+    <div class="card" id="note-crud" style="border-color:#efd89a;background:#fffdf5;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
       <h3 style="margin:8px 0;font-size:1.05rem;">4) الإضافة والتعديل في لوحة التحكم</h3>
       <p style="margin:0 0 8px;">
@@ -231,7 +242,7 @@
       </p>
     </div>
 
-    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+    <div class="card" id="note-ops" style="border-color:#efd89a;background:#fffdf5;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة للمطوّر / التشغيل</div>
       <h3 style="margin:8px 0;font-size:1.05rem;">5) إعدادات تشغيل إضافية</h3>
       <ul style="margin:0;">
