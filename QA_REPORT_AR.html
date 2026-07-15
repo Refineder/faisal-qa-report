@@ -163,7 +163,7 @@
       <div class="status-pill ok">الموقع يعمل بشكل ممتاز</div>
       <div class="stats">
         <div class="stat"><strong>60</strong><span>اختبار واجهة ناجح</span></div>
-        <div class="stat"><strong>5</strong><span>تنبيه للمراجعة</span></div>
+        <div class="stat"><strong>5+</strong><span>ملاحظات تقنية قبل الإطلاق</span></div>
         <div class="stat"><strong>0</strong><span>مشكلة واجهة مؤكدة</span></div>
         <div class="stat"><strong>23</strong><span>فحص صفحات HTTP ناجح</span></div>
         <div class="stat"><strong>25</strong><span>صفحة داشبورد فُتحت</span></div>
@@ -188,13 +188,56 @@
     <h2>مشاكل الواجهة</h2>
     <div class="ok-box">لا توجد أعطال ظاهرة توقف تصفّح الموقع أو لوحة التحكم. الصفحات والأزرار الأساسية تعمل.</div>
 
+    <h2>ملاحظات تقنية تحتاج قرار قبل الإطلاق</h2>
+    <p class="muted">هذه ليست أعطالاً توقف التصفح، لكنها نقاط مهمة لصاحب المشروع قبل فتح المتجر أو الاعتماد الكامل على النظام.</p>
+
     <div class="card" style="border-color:#efd89a;background:#fffdf5;margin-top:16px;">
       <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">عدم وجود ربط لبوابة دفع</h3>
+      <h3 style="margin:8px 0;font-size:1.05rem;">1) عدم وجود ربط لبوابة دفع</h3>
       <p style="margin:0;">
-        مسار الشراء يعمل حتى إتمام الطلب بعد تسجيل الدخول، لكن <strong>لا يوجد حالياً ربط ببوابة دفع إلكترونية</strong>
-        (مثل Stripe أو PayPal أو مدى). الطلبات تُسجَّل بدون تحصيل أونلاين — وهذا حسب التصميم الحالي، ويحتاج قرار قبل الإطلاق الرسمي للمتجر.
+        مسار الشراء يعمل حتى تسجيل الطلب بعد الدخول، لكن <strong>لا يوجد تحصيل إلكتروني</strong>
+        (Stripe / PayPal / مدى / غيره). الطلب يُحفظ بحالة غير مدفوع. يحتاج اختيار بوابة وربطها قبل الإطلاق الرسمي للبيع أونلاين.
       </p>
+    </div>
+
+    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
+      <h3 style="margin:8px 0;font-size:1.05rem;">2) رابط «نسيت كلمة المرور» غير مفعّل</h3>
+      <p style="margin:0;">
+        في صفحة تسجيل الدخول يظهر الرابط، لكنه حالياً لا يفتح صفحة استعادة كلمة المرور.
+        الأفضل تفعيله أو إخفاؤه حتى لا يظن الزائر أن الموقع معطّل.
+      </p>
+    </div>
+
+    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
+      <h3 style="margin:8px 0;font-size:1.05rem;">3) تسجيل الدخول عبر Google / Facebook</h3>
+      <p style="margin:0;">
+        الربط التقني جاهز مجاناً بمفاتيح من Google وMeta. الأزرار تظهر فقط بعد وضع المفاتيح في إعدادات السيرفر.
+        بدون مفاتيح تُخفى الأزرار حتى لا تبدو شكلية. (Apple يحتاج اشتراك مدفوع ولم يُفعَّل.)
+      </p>
+    </div>
+
+    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
+      <h3 style="margin:8px 0;font-size:1.05rem;">4) الإضافة والتعديل في لوحة التحكم</h3>
+      <p style="margin:0 0 8px;">
+        صفحات الإدارة تفتح بشكل سليم، وقوائم الإجراءات تظهر فيها عادةً: <strong>إضافة / تعديل / تفعيل أو إيقاف / حذف</strong>
+        (منتجات، تصنيفات، طلبات، مستخدمون، مقالات، إعدادات الصفحات…).
+      </p>
+      <p style="margin:0;">
+        المراجعة الحالية أكّدت فتح الصفحات والتنقّل داخل اللوحة أكثر من اختبار كل عملية حفظ بالتفصيل.
+        قبل الإطلاق يُستحسن تجربة سريعة يدوية: إنشاء منتج، تعديل سعر، تغيير حالة طلب، والتحقق أنها تظهر على الموقع.
+      </p>
+    </div>
+
+    <div class="card" style="border-color:#efd89a;background:#fffdf5;">
+      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة للمطوّر / التشغيل</div>
+      <h3 style="margin:8px 0;font-size:1.05rem;">5) إعدادات تشغيل إضافية</h3>
+      <ul style="margin:0;">
+        <li>لوحة Refinder العائمة تحتاج مفتاح API صالح للاتصال الحي.</li>
+        <li>ملف README الخاص بالمشروع ما زال مسودة قديمة ويحتاج تحديث لفريق التطوير.</li>
+      </ul>
     </div>
 
     <h2>لقطات من حالة الموقع حالياً</h2>
@@ -276,7 +319,7 @@
         <tr><td>إتمام الطلب / الدفع</td><td class="warn">تنبيه</td><td>1 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>اتصل بنا</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>النشرة البريدية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>تسجيل الدخول / التسجيل</td><td class="ok">سليم</td><td>2 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>تسجيل الدخول / التسجيل</td><td class="warn">تنبيه</td><td>2 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>المقالات</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الفنانين</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الخدمات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
@@ -301,9 +344,8 @@
         <tr><td>دخول لوحة التحكم</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>صلاحيات الدخول</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الرئيسية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>المنتجات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>إنشاء منتج</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>الطلبات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المنتجات (إضافة / تعديل)</td><td class="ok">سليم مع توصية</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>الطلبات</td><td class="ok">سليم مع توصية</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>المستخدمون</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الفنانين / الفريق</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>التصنيفات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
