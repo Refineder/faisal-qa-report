@@ -16,6 +16,8 @@
       --warn-bg: #fff5db;
       --bad: #a11d2c;
       --bad-bg: #fde8ea;
+      --fix: #1d4f91;
+      --fix-bg: #e8f0fb;
       --line: #e6ddd2;
       --accent: #2c4a3e;
     }
@@ -30,6 +32,7 @@
     .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
     h1 { font-size: 1.9rem; margin: 0 0 8px; color: var(--accent); }
     h2 { font-size: 1.35rem; margin: 36px 0 14px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+    h3 { margin: 8px 0; font-size: 1.05rem; }
     .lead { color: var(--muted); margin: 0 0 24px; }
     .hero {
       background: var(--card);
@@ -46,6 +49,7 @@
     }
     .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
     .status-pill.warn { background: var(--warn-bg); color: var(--warn); margin-right: 8px; }
+    .status-pill.fix { background: var(--fix-bg); color: var(--fix); margin-right: 8px; }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -75,6 +79,18 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+    .card.warn-card { border-color: #efd89a; background: #fffdf5; }
+    .card.fix-card { border-color: #c5d6f0; background: #f7faff; }
+    .badge {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.fix { background: var(--fix-bg); color: var(--fix); }
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -160,25 +176,25 @@
     <header class="hero">
       <h1>تقرير مراجعة موقع فيصل</h1>
       <p class="lead">تقرير مبسّط لغير المتخصصين: هل الصفحات والأزرار والنماذج تعمل؟ وهل توجد مشاكل ظاهرة في الشكل؟</p>
-      <p class="muted">تاريخ التقرير: الأربعاء، ١٥ يوليو ٢٠٢٦ · البيئة المحلية: 127.0.0.1:8010</p>
+      <p class="muted">تاريخ التقرير: الخميس، ١٣ أغسطس ٢٠٢٦ · مراجعة محدّثة بعد تقرير ١٥ يوليو · البيئة المحلية: 127.0.0.1:8010</p>
       <div class="status-pill ok">الموقع يعمل بشكل ممتاز</div>
-      <div class="status-pill warn">5 ملاحظات تقنية قبل الإطلاق (مفصّلة بالأسفل)</div>
+      <div class="status-pill fix">3 إصلاحات منذ التقرير السابق</div>
+      <div class="status-pill warn">4 ملاحظات تقنية قبل الإطلاق</div>
       <div class="stats">
-        <div class="stat"><strong>60</strong><span>اختبار واجهة ناجح</span></div>
-        <div class="stat"><strong>5</strong><span>ملاحظات تقنية قبل الإطلاق</span></div>
+        <div class="stat"><strong>62</strong><span>اختبار واجهة ناجح</span></div>
+        <div class="stat"><strong>4</strong><span>ملاحظات تقنية قبل الإطلاق</span></div>
         <div class="stat"><strong>0</strong><span>مشكلة واجهة مؤكدة</span></div>
-        <div class="stat"><strong>23</strong><span>فحص صفحات HTTP ناجح</span></div>
+        <div class="stat"><strong>24</strong><span>فحص صفحات HTTP ناجح</span></div>
         <div class="stat"><strong>25</strong><span>صفحة داشبورد فُتحت</span></div>
-        <div class="stat"><strong>9</strong><span>اختبار برمجي ناجح</span></div>
+        <div class="stat"><strong>35</strong><span>اختبار برمجي ناجح</span></div>
       </div>
-      <div class="card" style="margin-top:18px;margin-bottom:0;border-color:#efd89a;background:#fffdf5;">
-        <p style="margin:0 0 8px;font-weight:700;color:var(--warn);">تفصيل الـ 5 ملاحظات:</p>
+      <div class="card warn-card" style="margin-top:18px;margin-bottom:0;">
+        <p style="margin:0 0 8px;font-weight:700;color:var(--warn);">تفصيل الـ 4 ملاحظات:</p>
         <ol style="margin:0;padding-right:20px;">
           <li><a href="#note-payment">عدم ربط بوابة دفع</a></li>
-          <li><a href="#note-forgot">رابط «نسيت كلمة المرور» غير مفعّل</a></li>
-          <li><a href="#note-social">تسجيل Google / Facebook يحتاج مفاتيح</a></li>
-          <li><a href="#note-crud">تجربة حفظ إضافة/تعديل في الداشبورد قبل الإطلاق</a></li>
-          <li><a href="#note-ops">مفتاح Refinder + تحديث README للمطوّر</a></li>
+          <li><a href="#note-phone">التسجيل يقبل رقم جوال غير صالح</a></li>
+          <li><a href="#note-dash-forgot">«نسيت كلمة المرور» في لوحة التحكم غير مفعّل</a></li>
+          <li><a href="#note-ops">README للمطوّر + تجربة حفظ في الداشبورد قبل الإطلاق</a></li>
         </ol>
       </div>
     </header>
@@ -186,69 +202,86 @@
     <h2>الخلاصة بكلمات بسيطة</h2>
     <div class="card">
       <p>
-        تم فحص صفحات الموقع ولوحة التحكم. الصفحات الرئيسية تفتح، روابط القائمة تعمل، إضافة المنتج للسلة تعمل، ونماذج التواصل والتسجيل ظاهرة.
-        تم أيضاً تنظيف ملاحظات محتوى ظهرت أثناء المراجعة (الاسم، التصنيفات، العملة، اسم الاستوديو، ووسم Medium).
+        أُعيد فحص الموقع ولوحة التحكم في أغسطس ٢٠٢٦. الصفحات الرئيسية تفتح، روابط القائمة تعمل، السلة والمعرض والمتجر تعمل،
+        ونماذج التواصل والتسجيل ظاهرة. منذ تقرير يوليو: <strong>نسيت كلمة المرور على الموقع صارت تعمل</strong>،
+        وصفحة المشاريع القديمة لم تعد تعرض محتوى قالب أحذية — تحول الزائر إلى المعرض.
       </p>
       <ul>
         <li>الموقع يظهر بالإنجليزي والعربي.</li>
-        <li>الزائر لا يدخل لوحة التحكم بدون تسجيل دخول (وهذا مطلوب).</li>
-        <li>صفحة إتمام الطلب تطلب تسجيل الدخول قبل الدفع.</li>
-        <li>أزرار Google / Facebook تظهر وتعمل بعد وضع المفاتيح المجانية في الإعدادات، وبدونها تُخفى حتى لا تبدو معطّلة.</li>
+        <li>الزائر لا يدخل لوحة التحكم أو صفحة الدفع بدون تسجيل دخول (وهذا مطلوب).</li>
+        <li>أزرار Google / Facebook ظاهرة في هذه البيئة لأن المفاتيح موجودة، وتربط بصفحات الدخول الحقيقية.</li>
+        <li>البحث من رأس الصفحة يعمل على الجوال أيضاً (زر يفتح حقل البحث).</li>
       </ul>
     </div>
 
     <h2>مشاكل الواجهة</h2>
     <div class="ok-box">لا توجد أعطال ظاهرة توقف تصفّح الموقع أو لوحة التحكم. الصفحات والأزرار الأساسية تعمل.</div>
 
+    <h2>ما تم إصلاحه منذ التقرير السابق</h2>
+    <p class="muted">بنود كانت مفتوحة في ١٥ يوليو ٢٠٢٦ وأُغلقت في هذه المراجعة.</p>
+
+    <div class="card fix-card" id="fix-forgot">
+      <div class="badge fix">تم الإصلاح</div>
+      <h3>رابط «نسيت كلمة المرور» على الموقع</h3>
+      <p style="margin:0;">
+        الزائر يفتح صفحة استعادة كلمة المرور من تسجيل الدخول، يكتب إيميله، ويُرسل له رابط إعادة التعيين.
+        الصفحة تعمل (تم التحقق من الفتح والاختبارات البرمجية).
+      </p>
+    </div>
+
+    <div class="card fix-card" id="fix-projects">
+      <div class="badge fix">تم الإصلاح</div>
+      <h3>صفحة المشاريع القديمة</h3>
+      <p style="margin:0;">
+        رابط <code>/projects</code> كان يعرض قالب متجر أحذية. الآن يحوّل الزائر إلى المعرض حتى لا يظهر محتوى غريب.
+      </p>
+    </div>
+
+    <div class="card fix-card" id="fix-mobile">
+      <div class="badge fix">تم التحسين</div>
+      <h3>البحث على الجوال وتحسينات العرض</h3>
+      <p style="margin:0;">
+        أُضيف بحث للمنتجات في رأس الصفحة على الشاشات الصغيرة، مع تحسينات على القائمة والعرض المتجاوب.
+      </p>
+    </div>
+
     <h2>ملاحظات تقنية تحتاج قرار قبل الإطلاق</h2>
     <p class="muted">هذه ليست أعطالاً توقف التصفح، لكنها نقاط مهمة لصاحب المشروع قبل فتح المتجر أو الاعتماد الكامل على النظام.</p>
 
-    <div class="card" id="note-payment" style="border-color:#efd89a;background:#fffdf5;margin-top:16px;">
-      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">1) عدم وجود ربط لبوابة دفع</h3>
+    <div class="card warn-card" id="note-payment">
+      <div class="badge warn">ملاحظة مهمة</div>
+      <h3>1) عدم وجود ربط لبوابة دفع</h3>
       <p style="margin:0;">
         مسار الشراء يعمل حتى تسجيل الطلب بعد الدخول، لكن <strong>لا يوجد تحصيل إلكتروني</strong>
         (Stripe / PayPal / مدى / غيره). الطلب يُحفظ بحالة غير مدفوع. يحتاج اختيار بوابة وربطها قبل الإطلاق الرسمي للبيع أونلاين.
       </p>
     </div>
 
-    <div class="card" id="note-forgot" style="border-color:#efd89a;background:#fffdf5;">
-      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة مهمة</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">2) رابط «نسيت كلمة المرور» غير مفعّل</h3>
+    <div class="card warn-card" id="note-phone">
+      <div class="badge warn">ملاحظة مهمة</div>
+      <h3>2) التسجيل يقبل رقم جوال غير صالح</h3>
       <p style="margin:0;">
-        في صفحة تسجيل الدخول يظهر الرابط، لكنه حالياً لا يفتح صفحة استعادة كلمة المرور.
-        الأفضل تفعيله أو إخفاؤه حتى لا يظن الزائر أن الموقع معطّل.
+        عند إنشاء حساب، الحقل يطلب رقم جوال لكنه يقبل حروفاً مثل <strong>abc</strong> ويكمل التسجيل.
+        الأفضل منع الأرقام غير الحقيقية حتى لا تدخل بيانات غلط في قائمة العملاء.
       </p>
     </div>
 
-    <div class="card" id="note-social" style="border-color:#efd89a;background:#fffdf5;">
-      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">3) تسجيل الدخول عبر Google / Facebook</h3>
+    <div class="card warn-card" id="note-dash-forgot">
+      <div class="badge warn">ملاحظة</div>
+      <h3>3) «نسيت كلمة المرور» في لوحة التحكم</h3>
       <p style="margin:0;">
-        الربط التقني جاهز مجاناً بمفاتيح من Google وMeta. الأزرار تظهر فقط بعد وضع المفاتيح في إعدادات السيرفر.
-        بدون مفاتيح تُخفى الأزرار حتى لا تبدو شكلية. (Apple يحتاج اشتراك مدفوع ولم يُفعَّل.)
+        على <strong>موقع الزائر</strong> الرابط يعمل. أما صفحة دخول <strong>لوحة التحكم</strong> فما زال الرابط شكلياً ولا يفتح استعادة كلمة المرور.
+        هذا يخص فريق الإدارة أكثر من الزبائن. الأفضل تفعيله أو إخفاؤه.
       </p>
     </div>
 
-    <div class="card" id="note-crud" style="border-color:#efd89a;background:#fffdf5;">
-      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">4) الإضافة والتعديل في لوحة التحكم</h3>
-      <p style="margin:0 0 8px;">
-        صفحات الإدارة تفتح بشكل سليم، وقوائم الإجراءات تظهر فيها عادةً: <strong>إضافة / تعديل / تفعيل أو إيقاف / حذف</strong>
-        (منتجات، تصنيفات، طلبات، مستخدمون، مقالات، إعدادات الصفحات…).
-      </p>
-      <p style="margin:0;">
-        المراجعة الحالية أكّدت فتح الصفحات والتنقّل داخل اللوحة أكثر من اختبار كل عملية حفظ بالتفصيل.
-        قبل الإطلاق يُستحسن تجربة سريعة يدوية: إنشاء منتج، تعديل سعر، تغيير حالة طلب، والتحقق أنها تظهر على الموقع.
-      </p>
-    </div>
-
-    <div class="card" id="note-ops" style="border-color:#efd89a;background:#fffdf5;">
-      <div style="display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px;background:var(--warn-bg);color:var(--warn);">ملاحظة للمطوّر / التشغيل</div>
-      <h3 style="margin:8px 0;font-size:1.05rem;">5) إعدادات تشغيل إضافية</h3>
+    <div class="card warn-card" id="note-ops">
+      <div class="badge warn">ملاحظة للمطوّر / التشغيل</div>
+      <h3>4) قبل الإطلاق: README وتجربة حفظ سريعة</h3>
       <ul style="margin:0;">
-        <li>لوحة Refinder العائمة تحتاج مفتاح API صالح للاتصال الحي.</li>
         <li>ملف README الخاص بالمشروع ما زال مسودة قديمة ويحتاج تحديث لفريق التطوير.</li>
+        <li>مفاتيح Google / Facebook وRefinder موجودة في البيئة المحلية — تأكد أنها نفسها على السيرفر الحي.</li>
+        <li>صفحات الإدارة تفتح بشكل سليم. قبل الإطلاق يُستحسن تجربة يدوية سريعة: إنشاء منتج، تعديل سعر، تغيير حالة طلب، والتحقق أنها تظهر على الموقع.</li>
       </ul>
     </div>
 
@@ -296,6 +329,10 @@
         <figcaption>تسجيل الدخول</figcaption>
       </figure>
       <figure class="shot">
+        <img src="qa-report-images/17-forgot-password.png" alt="نسيت كلمة المرور" loading="lazy" />
+        <figcaption>نسيت كلمة المرور</figcaption>
+      </figure>
+      <figure class="shot">
         <img src="qa-report-images/15-dashboard-login.png" alt="دخول لوحة التحكم" loading="lazy" />
         <figcaption>دخول لوحة التحكم</figcaption>
       </figure>
@@ -325,18 +362,19 @@
         <tr><td>الرئيسية</td><td class="ok">سليم</td><td>7 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>قائمة التنقل</td><td class="ok">سليم</td><td>16 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>رأس الصفحة</td><td class="ok">سليم</td><td>5 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>المعرض</td><td class="ok">سليم</td><td>10 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>المعرض</td><td class="ok">سليم</td><td>11 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>المتجر الفني</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>سلة المشتريات</td><td class="ok">سليم</td><td>3 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>سلة المشتريات</td><td class="ok">سليم</td><td>4 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>إتمام الطلب / الدفع</td><td class="warn">تنبيه</td><td>1 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>اتصل بنا</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>النشرة البريدية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>تسجيل الدخول / التسجيل</td><td class="warn">تنبيه</td><td>2 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>تسجيل الدخول / التسجيل</td><td class="warn">تنبيه</td><td>3 ناجح</td><td>1 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>نسيت كلمة المرور</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>المقالات</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الفنانين</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>الخدمات</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>من نحن</td><td class="ok">سليم</td><td>2 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
-        <tr><td>تذييل الموقع</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
+        <tr><td>تذييل الموقع</td><td class="ok">سليم</td><td>5 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
         <tr><td>اللغة العربية / الإنجليزية</td><td class="ok">سليم</td><td>1 ناجح</td><td>0 تنبيه</td><td>0 فشل</td></tr>
       </tbody>
     </table>
@@ -377,11 +415,22 @@
     <div class="card">
       <p><strong class="ok">سليم:</strong> الصفحة أو الزر يشتغل بشكل طبيعي، وما في شيء يمنع استخدامه.</p>
       <p><strong class="warn">تنبيه:</strong> الموقع يشتغل، لكن فيه نقطة تحتاج قرار أو إعداد لاحقاً (مثل ربط الدفع الإلكتروني قبل فتح المتجر للزبائن).</p>
-      <p><strong class="bad">خطأ:</strong> وظيفة مهمة لا تعمل الآن ويجب إصلاحها قبل الإطلاق. (لا يوجد حالياً في هذا التقرير.)</p>
+      <p><strong class="bad">خطأ:</strong> وظيفة مهمة لا تعمل الآن ويجب إصلاحها قبل الإطلاق. لا يوجد حالياً بند مصنّف كخطأ.</p>
+    </div>
+
+    <h2>التوصية قبل الإطلاق</h2>
+    <div class="card">
+      <p style="margin:0 0 8px;">الموقع جاهز للتصفّح والعرض. قبل فتح البيع للزبائن:</p>
+      <ul>
+        <li>اختيار وربط بوابة دفع.</li>
+        <li>منع تسجيل رقم جوال غير رقمي.</li>
+        <li>تفعيل أو إخفاء نسيت كلمة المرور في دخول لوحة التحكم.</li>
+      </ul>
     </div>
 
     <footer>
-      تم إنشاء هذا التقرير من نتائج المراجعة. التقارير التفصيلية التقنية موجودة في مجلد docs
+      تم إنشاء هذا التقرير من نتائج المراجعة في ١٣ أغسطس ٢٠٢٦ (تحديث لتقرير ١٥ يوليو).
+      التقارير التفصيلية التقنية موجودة في مجلد docs
       (QA_FULL_REVIEW_SHEET.csv و QA_UI_INTERACTIONS_SHEET.csv و QA_FULL_REVIEW.md).<br />
       الصور في <code>docs/qa-report-images/</code> · افتح هذا الملف مباشرة في المتصفح.
     </footer>
